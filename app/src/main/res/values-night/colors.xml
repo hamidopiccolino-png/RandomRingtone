@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="md_primary">#7C9CFF</color>
+    <color name="md_on_primary">#0B1B54</color>
+    <color name="md_primary_container">#1D2E66</color>
+    <color name="md_on_primary_container">#DCE5FF</color>
+    <color name="md_secondary">#5ADAC6</color>
+    <color name="md_on_secondary">#003731</color>
+    <color name="md_secondary_container">#005048</color>
+    <color name="md_on_secondary_container">#CBEFE9</color>
+    <color name="md_background">#0B0D12</color>
+    <color name="md_surface">#141821</color>
+    <color name="md_surface_variant">#1D2330</color>
+    <color name="md_on_surface">#EFF3FA</color>
+    <color name="md_on_surface_variant">#95A0B8</color>
+    <color name="md_outline">#262E3F</color>
+    <color name="md_error">#FF8A80</color>
+    <color name="status_ok_bg">#123824</color>
+    <color name="status_ok_fg">#7CE8AC</color>
+    <color name="status_warn_bg">#3E2808</color>
+    <color name="status_warn_fg">#FFCC7A</color>
+    <color name="status_active_bg">#1D2E66</color>
+    <color name="status_active_fg">#C7D5FF</color>
+    <color name="log_bg">#0F131B</color>
+    <color name="hero_start">#2341C4</color>
+    <color name="hero_end">#131F54</color>
+    <color name="hero_fg">#FFFFFF</color>
+    <color name="hero_fg_muted">#CBD6FF</color>
+    <color name="waveform_inactive">#364159</color>
+</resources>
