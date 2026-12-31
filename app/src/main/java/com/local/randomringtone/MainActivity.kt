@@ -28,6 +28,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -92,6 +94,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var ivDiagChevron: ImageView
     private lateinit var layoutDiagBody: LinearLayout
     private lateinit var tvLastLog: TextView
+    private lateinit var cardLanguage: android.view.View
+    private lateinit var tvCurrentLanguage: TextView
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var previewPlayer: MediaPlayer? = null
@@ -116,7 +120,7 @@ class MainActivity : AppCompatActivity() {
             pendingImportIsNotification = false
             if (uri == null) return@registerForActivityResult
 
-            Toast.makeText(this, "Copia audio in corso...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_copying), Toast.LENGTH_SHORT).show()
             MediaStoreCopier.importFromUriAsync(this, uri, asNotif) { result ->
                 if (!isFinishing && !isDestroyed) {
                     Toast.makeText(this, result.message, Toast.LENGTH_SHORT).show()
@@ -219,6 +223,8 @@ class MainActivity : AppCompatActivity() {
         ivDiagChevron = findViewById(R.id.ivDiagChevron)
         layoutDiagBody = findViewById(R.id.layoutDiagBody)
         tvLastLog = findViewById(R.id.tvLastLog)
+        cardLanguage = findViewById(R.id.cardLanguage)
+        tvCurrentLanguage = findViewById(R.id.tvCurrentLanguage)
     }
 
     private fun setupListeners() {
@@ -244,7 +250,7 @@ class MainActivity : AppCompatActivity() {
         btnHeroPlay.setOnClickListener {
             val heroItem = resolveHeroItem()
             if (heroItem == null) {
-                Toast.makeText(this, "Aggiungi prima una suoneria.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.toast_add_first), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             if (playingItemId == heroItem.id) stopPreview() else startPreview(heroItem)
@@ -313,16 +319,18 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnOpenAppSettings).setOnClickListener {
             openIntentSafely(
                 Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")),
-                "Impossibile aprire le impostazioni app."
+                getString(R.string.err_open_app_settings)
             )
         }
 
         findViewById<MaterialButton>(R.id.btnOpenBatterySettings).setOnClickListener {
             openIntentSafely(
                 Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
-                "Impossibile aprire le impostazioni batteria."
+                getString(R.string.err_open_battery_settings)
             )
         }
+
+        cardLanguage.setOnClickListener { openLanguageDialog() }
 
         layoutDiagHeader.setOnClickListener {
             diagExpanded = !diagExpanded
@@ -334,7 +342,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnCopyLog).setOnClickListener {
             val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             cm.setPrimaryClip(ClipData.newPlainText("RandomRingtone Log", tvLastLog.text))
-            Toast.makeText(this, "Log copiato negli appunti.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_log_copied), Toast.LENGTH_SHORT).show()
         }
 
         findViewById<MaterialButton>(R.id.btnClearLog).setOnClickListener {
@@ -382,18 +390,18 @@ class MainActivity : AppCompatActivity() {
         val writeOk = Settings.System.canWrite(this)
 
         applyPermissionBadge(badgePhonePerm, phoneOk)
-        btnRequestPhonePerm.text = if (phoneOk) "OK" else "Concedi"
+        btnRequestPhonePerm.text = getString(if (phoneOk) R.string.status_ok else R.string.action_grant)
         applyPermissionBadge(badgeWritePerm, writeOk)
-        btnRequestWritePerm.text = if (writeOk) "Apri" else "Attiva"
+        btnRequestWritePerm.text = getString(if (writeOk) R.string.action_open else R.string.action_enable)
 
         if (phoneOk && writeOk) {
             cardPermissionBanner.visibility = View.GONE
         } else {
             cardPermissionBanner.visibility = View.VISIBLE
             tvPermissionBannerText.text = when {
-                !phoneOk && !writeOk -> "Attiva i 2 permessi per far cambiare la suoneria."
-                !phoneOk -> "Manca il permesso Stato telefono."
-                else -> "Manca il permesso Modifica impostazioni."
+                !phoneOk && !writeOk -> getString(R.string.perm_banner_both)
+                !phoneOk -> getString(R.string.perm_banner_phone)
+                else -> getString(R.string.perm_banner_write)
             }
         }
     }
@@ -413,15 +421,15 @@ class MainActivity : AppCompatActivity() {
                 .ifBlank { "audio" }
                 .uppercase(Locale.ROOT)
             val dur = if (heroItem.durationMs > 0L) formatShortMs(heroItem.durationMs) else "--:--"
-            tvHeroMeta.text = "$dur • $ext • $enabledCount attive"
+            tvHeroMeta.text = getString(R.string.hero_meta_fmt, dur, ext, enabledCount)
             ivHeroPlay.setImageResource(if (playingItemId == heroItem.id) R.drawable.ic_stop else R.drawable.ic_play)
         } else {
-            tvHeroTitle.text = "Nessuna suoneria attiva"
-            tvHeroMeta.text = "Tocca + per aggiungere i tuoi audio"
+            tvHeroTitle.text = getString(R.string.hero_empty_title)
+            tvHeroMeta.text = getString(R.string.hero_empty_meta)
             ivHeroPlay.setImageResource(R.drawable.ic_play)
         }
 
-        tvTrackCount.text = if (items.isEmpty()) "0 attive" else "$enabledCount su ${items.size} attive"
+        tvTrackCount.text = if (items.isEmpty()) getString(R.string.count_active_zero) else getString(R.string.count_active_fmt, enabledCount, items.size)
         cardEmptyRingtones.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
         renderList(ringtoneListContainer, items, activeId, isNotification = false)
     }
@@ -443,7 +451,7 @@ class MainActivity : AppCompatActivity() {
         val notifItems = RingtonePrefs.getNotifItems(this)
         val activeNotifId = RingtonePrefs.getActiveNotifItemId(this)
         val activeCount = notifItems.count { it.enabled }
-        tvNotifCount.text = if (notifItems.isEmpty()) "0 attivi" else "$activeCount su ${notifItems.size} attivi"
+        tvNotifCount.text = if (notifItems.isEmpty()) getString(R.string.notif_count_zero) else getString(R.string.notif_count_fmt, activeCount, notifItems.size)
         tvNotifEmpty.visibility = if (notifItems.isEmpty()) View.VISIBLE else View.GONE
         renderList(notifListContainer, notifItems, activeNotifId, isNotification = true)
     }
@@ -451,6 +459,7 @@ class MainActivity : AppCompatActivity() {
     private fun refreshSettingsControls() {
         suppressCallbacks = true
         switchDailyRotation.isChecked = RingtonePrefs.isDailySwitchEnabled(this)
+        tvCurrentLanguage.text = currentLanguageLabel()
         suppressCallbacks = false
     }
 
@@ -503,8 +512,8 @@ class MainActivity : AppCompatActivity() {
                 .ifBlank { "audio" }
                 .uppercase(Locale.ROOT)
             val dur = if (item.durationMs > 0L) formatShortMs(item.durationMs) else "--:--"
-            val tag = if (item.isTrimmed) " • Tagliata" else ""
-            val state = if (!item.enabled) " • Disattiva" else ""
+            val tag = if (item.isTrimmed) " " + getString(R.string.tag_trimmed) else ""
+            val state = if (!item.enabled) " " + getString(R.string.tag_disabled) else ""
             tvMeta.text = "$dur • $ext$tag$state"
 
             swEnabled.setOnCheckedChangeListener(null)
@@ -556,7 +565,7 @@ class MainActivity : AppCompatActivity() {
 
         val isPlaying = playingItemId == item.id
         ivSheetPlay.setImageResource(if (isPlaying) R.drawable.ic_stop else R.drawable.ic_play)
-        tvSheetPlay.text = if (isPlaying) "Ferma anteprima" else "Ascolta"
+        tvSheetPlay.text = getString(if (isPlaying) R.string.sheet_stop_preview else R.string.sheet_play)
 
         actionSetNow.setOnClickListener {
             sheet.dismiss()
@@ -598,10 +607,10 @@ class MainActivity : AppCompatActivity() {
         input.setSelection(item.name.length)
 
         MaterialAlertDialogBuilder(this)
-            .setTitle("Rinomina")
+            .setTitle(getString(R.string.sheet_rename))
             .setView(view)
-            .setNegativeButton("Annulla", null)
-            .setPositiveButton("Salva") { _, _ ->
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .setPositiveButton(getString(R.string.action_save)) { _, _ ->
                 val newName = input.text?.toString()?.trim().orEmpty()
                 if (newName.isBlank()) return@setPositiveButton
                 if (isNotification) {
@@ -622,10 +631,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun confirmDelete(item: RingtoneItem, isNotification: Boolean) {
         MaterialAlertDialogBuilder(this)
-            .setTitle("Elimina audio")
-            .setMessage("Rimuovere \"${item.name}\" dalla lista?")
-            .setNegativeButton("Annulla", null)
-            .setPositiveButton("Elimina") { _, _ ->
+            .setTitle(getString(R.string.delete_title))
+            .setMessage(getString(R.string.delete_message, item.name))
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .setPositiveButton(getString(R.string.action_delete)) { _, _ ->
                 if (playingItemId == item.id) stopPreview()
                 if (isNotification) {
                     val updated = RingtonePrefs.getNotifItems(this).filterNot { it.id == item.id }
@@ -646,9 +655,9 @@ class MainActivity : AppCompatActivity() {
         stylePill(pillModeSequential, mode == RotationMode.SEQUENTIAL)
         stylePill(pillModeRandom, mode == RotationMode.RANDOM)
         tvHeroModeBadge.text = when (mode) {
-            RotationMode.CYCLE -> "Ciclo"
-            RotationMode.SEQUENTIAL -> "Ordine"
-            RotationMode.RANDOM -> "Casuale"
+            RotationMode.CYCLE -> getString(R.string.mode_cycle)
+            RotationMode.SEQUENTIAL -> getString(R.string.mode_sequential)
+            RotationMode.RANDOM -> getString(R.string.mode_random)
         }
     }
 
@@ -666,11 +675,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun applyPermissionBadge(view: TextView, granted: Boolean) {
         if (granted) {
-            view.text = "OK"
+            view.text = getString(R.string.status_ok)
             view.setBackgroundResource(R.drawable.bg_badge_ok)
             view.setTextColor(ContextCompat.getColor(this, R.color.status_ok_fg))
         } else {
-            view.text = "MANCA"
+            view.text = getString(R.string.status_missing)
             view.setBackgroundResource(R.drawable.bg_badge_warn)
             view.setTextColor(ContextCompat.getColor(this, R.color.status_warn_fg))
         }
@@ -683,7 +692,7 @@ class MainActivity : AppCompatActivity() {
             RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_RINGTONE)
         }.getOrNull()?.toString() ?: "null"
         val header = "Stato chiamata: $lastState\nSuoneria sistema: $sysUri\n---"
-        val body = if (history.isEmpty()) "Nessuna operazione registrata." else history.joinToString("\n")
+        val body = if (history.isEmpty()) getString(R.string.log_empty) else history.joinToString("\n")
         tvLastLog.text = "$header\n$body"
     }
 
@@ -701,7 +710,7 @@ class MainActivity : AppCompatActivity() {
     private fun openWriteSettings() {
         openIntentSafely(
             Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:$packageName")),
-            "Impossibile aprire Modifica impostazioni."
+            getString(R.string.err_open_write_settings)
         )
     }
 
@@ -720,7 +729,7 @@ class MainActivity : AppCompatActivity() {
             refreshNotificationsTab()
         } catch (e: Exception) {
             stopPreview()
-            Toast.makeText(this, "Impossibile riprodurre il file.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_play_error), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -742,7 +751,7 @@ class MainActivity : AppCompatActivity() {
         val uri = Uri.parse(item.uri)
         val totalMs = if (item.durationMs > 0L) item.durationMs else MediaStoreCopier.queryDurationMs(this, uri)
         if (totalMs < 1500L) {
-            Toast.makeText(this, "Audio troppo corto o durata non leggibile.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.trim_too_short), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -813,7 +822,7 @@ class MainActivity : AppCompatActivity() {
             }
             dlgPlayer = null
             waveform.setPlaybackFraction(-1f)
-            btnPreview.text = "Anteprima selezione"
+            btnPreview.text = getString(R.string.trim_preview)
             btnPreview.setIconResource(R.drawable.ic_play)
         }
 
@@ -841,7 +850,7 @@ class MainActivity : AppCompatActivity() {
                     start()
                 }
                 dlgPlayer = mp
-                btnPreview.text = "Stop anteprima"
+                btnPreview.text = getString(R.string.trim_stop_preview)
                 btnPreview.setIconResource(R.drawable.ic_stop)
 
                 val ticker = object : Runnable {
@@ -860,7 +869,7 @@ class MainActivity : AppCompatActivity() {
                 mainHandler.postDelayed(ticker, 45L)
             } catch (e: Exception) {
                 stopDlgPreview()
-                tvStatus.text = "Errore anteprima: ${e.message ?: "sconosciuto"}"
+                tvStatus.text = getString(R.string.trim_preview_error, e.message ?: getString(R.string.err_unknown))
             }
         }
 
@@ -888,10 +897,10 @@ class MainActivity : AppCompatActivity() {
             val startMs = getStartMs()
             val endMs = getEndMs()
             if (endMs - startMs < 1000L) {
-                tvStatus.text = "Seleziona almeno 1 secondo di audio."
+                tvStatus.text = getString(R.string.trim_min_one_sec)
                 return
             }
-            setBusy(true, "Taglio audio in corso...")
+            setBusy(true, getString(R.string.trim_in_progress))
 
             MediaStoreCopier.runOnWorker {
                 try {
@@ -908,7 +917,7 @@ class MainActivity : AppCompatActivity() {
                         val cutDisplayName = if (replaceOriginal) {
                             "${baseName}.${trimmed.extension}"
                         } else {
-                            "${baseName} (taglio).${trimmed.extension}"
+                            LocaleHelper.str(appCtx, R.string.trim_copy_filename, baseName, trimmed.extension)
                         }
                         val (newUri, finalMime) = MediaStoreCopier.saveTrimmedFileToRingtones(
                             appCtx,
@@ -969,7 +978,7 @@ class MainActivity : AppCompatActivity() {
                                 refreshUi()
                                 Toast.makeText(
                                     this@MainActivity,
-                                    "Taglio completato (${trimmed.method}).",
+                                    getString(R.string.trim_done, trimmed.method),
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
@@ -978,7 +987,7 @@ class MainActivity : AppCompatActivity() {
                         trimmed.file.delete()
                     }
                 } catch (e: Exception) {
-                    val err = e.message ?: "Errore durante il taglio."
+                    val err = e.message ?: LocaleHelper.str(appCtx, R.string.trim_error_generic)
                     RingtonePrefs.appendLogCommit(appCtx, "Errore taglio: $err")
                     MediaStoreCopier.postToMain {
                         if (!isFinishing && !isDestroyed) {
@@ -1014,6 +1023,50 @@ class MainActivity : AppCompatActivity() {
         val totalSec = clamped / 1000L
         val tenths = (clamped % 1000L) / 100L
         return String.format(Locale.getDefault(), "%02d:%02d.%d", totalSec / 60L, totalSec % 60L, tenths)
+    }
+
+    private fun currentLanguageLabel(): String {
+        return when (LocaleHelper.currentTag(this)) {
+            "en" -> "English"
+            "it" -> "Italiano"
+            "es" -> "Español"
+            "fr" -> "Français"
+            "de" -> "Deutsch"
+            "pt" -> "Português"
+            else -> getString(R.string.lang_system)
+        }
+    }
+
+    private fun openLanguageDialog() {
+        val tags = arrayOf("", "en", "it", "es", "fr", "de", "pt")
+        val labels = arrayOf(
+            getString(R.string.lang_system),
+            "English",
+            "Italiano",
+            "Español",
+            "Français",
+            "Deutsch",
+            "Português"
+        )
+        val currentTag = LocaleHelper.currentTag(this)
+        val checkedIdx = tags.indexOfFirst { it == currentTag }.takeIf { it >= 0 } ?: 0
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.lang_dialog_title))
+            .setSingleChoiceItems(labels, checkedIdx) { dialog, which ->
+                val selectedTag = tags[which]
+                dialog.dismiss()
+                if (selectedTag == currentTag) return@setSingleChoiceItems
+                RingtonePrefs.setAppLanguageTagCommit(this, selectedTag)
+                val localeList = if (selectedTag.isEmpty()) {
+                    LocaleListCompat.getEmptyLocaleList()
+                } else {
+                    LocaleListCompat.forLanguageTags(selectedTag)
+                }
+                AppCompatDelegate.setApplicationLocales(localeList)
+            }
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .show()
     }
 
     companion object {

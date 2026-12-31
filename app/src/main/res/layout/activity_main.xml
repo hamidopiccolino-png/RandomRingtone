@@ -43,7 +43,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:letterSpacing="-0.02"
-                        android:text="Suonerie"
+                        android:text="@string/nav_ringtones"
                         android:textColor="@color/md_on_surface"
                         android:textSize="28sp"
                         android:textStyle="bold" />
@@ -60,7 +60,7 @@
                         <ImageView
                             android:layout_width="13dp"
                             android:layout_height="13dp"
-                            android:contentDescription="Offline"
+                            android:contentDescription="@string/badge_offline"
                             android:src="@drawable/ic_shield"
                             app:tint="@color/status_ok_fg" />
 
@@ -68,7 +68,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
-                            android:text="OFFLINE"
+                            android:text="@string/badge_offline_caps"
                             android:textColor="@color/status_ok_fg"
                             android:textSize="10sp"
                             android:textStyle="bold" />
@@ -97,7 +97,7 @@
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:contentDescription="Avviso"
+                            android:contentDescription="@string/cd_warning"
                             android:src="@drawable/ic_warning"
                             app:tint="@color/status_warn_fg" />
 
@@ -107,7 +107,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginHorizontal="10dp"
                             android:layout_weight="1"
-                            android:text="Permesso mancante"
+                            android:text="@string/perm_missing_short"
                             android:textColor="@color/status_warn_fg"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -121,7 +121,7 @@
                             android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="10dp"
-                            android:text="Attiva"
+                            android:text="@string/action_enable"
                             android:textColor="@color/status_warn_fg"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -148,7 +148,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:letterSpacing="0.08"
-                            android:text="SUONERIA ATTIVA"
+                            android:text="@string/hero_label_active"
                             android:textColor="@color/hero_fg_muted"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -160,7 +160,7 @@
                             android:background="@drawable/bg_pill_translucent"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="3dp"
-                            android:text="Ciclo"
+                            android:text="@string/mode_cycle"
                             android:textColor="@color/hero_fg"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -174,7 +174,7 @@
                         android:ellipsize="end"
                         android:letterSpacing="-0.01"
                         android:maxLines="2"
-                        android:text="Nessuna suoneria attiva"
+                        android:text="@string/hero_empty_title"
                         android:textColor="@color/hero_fg"
                         android:textSize="22sp"
                         android:textStyle="bold" />
@@ -184,7 +184,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Tocca + per aggiungere i tuoi audio"
+                        android:text="@string/hero_empty_meta"
                         android:textColor="@color/hero_fg_muted"
                         android:textSize="13sp" />
 
@@ -208,7 +208,7 @@
                                 android:layout_width="22dp"
                                 android:layout_height="22dp"
                                 android:layout_gravity="center"
-                                android:contentDescription="Ascolta"
+                                android:contentDescription="@string/sheet_play"
                                 android:src="@drawable/ic_play"
                                 app:tint="#FFFFFF" />
                         </FrameLayout>
@@ -221,7 +221,7 @@
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
                             android:paddingHorizontal="18dp"
-                            android:text="Cambia ora"
+                            android:text="@string/btn_switch_now"
                             android:textColor="#172B7A"
                             android:textSize="14sp"
                             android:textStyle="bold"
@@ -251,7 +251,7 @@
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
-                        android:text="Ciclo"
+                        android:text="@string/mode_cycle"
                         android:textColor="@color/md_on_surface"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -264,7 +264,7 @@
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
-                        android:text="Ordine"
+                        android:text="@string/mode_sequential"
                         android:textColor="@color/md_on_surface_variant"
                         android:textSize="13sp" />
 
@@ -276,7 +276,7 @@
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
-                        android:text="Casuale"
+                        android:text="@string/mode_random"
                         android:textColor="@color/md_on_surface_variant"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -294,7 +294,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="La tua lista"
+                        android:text="@string/section_your_list"
                         android:textColor="@color/md_on_surface"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -303,7 +303,7 @@
                         android:id="@+id/tvTrackCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0 attive"
+                        android:text="@string/count_active_zero"
                         android:textColor="@color/md_on_surface_variant"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -322,7 +322,7 @@
                     <ImageView
                         android:layout_width="32dp"
                         android:layout_height="32dp"
-                        android:contentDescription="Vuoto"
+                        android:contentDescription="@string/cd_empty"
                         android:src="@drawable/ic_music_note"
                         app:tint="@color/md_on_surface_variant" />
 
@@ -331,7 +331,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:gravity="center"
-                        android:text="Nessuna suoneria aggiunta.\nTocca + per scegliere .m4a, .mp3 o .ogg."
+                        android:text="@string/empty_ringtones"
                         android:textColor="@color/md_on_surface_variant"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -367,7 +367,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="-0.02"
-                    android:text="Notifiche"
+                    android:text="@string/nav_notifications"
                     android:textColor="@color/md_on_surface"
                     android:textSize="28sp"
                     android:textStyle="bold" />
@@ -377,7 +377,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:layout_marginBottom="16dp"
-                    android:text="Sezione separata: lascia spenta se vuoi ruotare solo le chiamate."
+                    android:text="@string/subtitle_notifications"
                     android:textColor="@color/md_on_surface_variant"
                     android:textSize="13sp" />
 
@@ -400,7 +400,7 @@
                             android:id="@+id/switchRotateNotification"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Ruota suono di notifica"
+                            android:text="@string/switch_rotate_notif"
                             android:textColor="@color/md_on_surface"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -409,7 +409,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Quando è attivo, aggiorna anche il suono predefinito di messaggi e notifiche a ogni rotazione."
+                            android:text="@string/desc_rotate_notif"
                             android:textColor="@color/md_on_surface_variant"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -436,7 +436,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Sorgente audio"
+                            android:text="@string/label_audio_source"
                             android:textColor="@color/md_on_surface"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -457,7 +457,7 @@
                                 android:clickable="true"
                                 android:focusable="true"
                                 android:gravity="center"
-                                android:text="Stessa lista"
+                                android:text="@string/pill_same_list"
                                 android:textColor="@color/md_on_surface"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -470,7 +470,7 @@
                                 android:clickable="true"
                                 android:focusable="true"
                                 android:gravity="center"
-                                android:text="Lista dedicata"
+                                android:text="@string/pill_custom_list"
                                 android:textColor="@color/md_on_surface_variant"
                                 android:textSize="13sp" />
                         </LinearLayout>
@@ -480,7 +480,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
-                            android:text="Le notifiche useranno automaticamente la stessa traccia impostata come suoneria."
+                            android:text="@string/hint_same_list"
                             android:textColor="@color/md_on_surface_variant"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -499,7 +499,7 @@
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
-                        android:text="Cambia notifica ora"
+                        android:text="@string/btn_test_notif"
                         app:cornerRadius="14dp"
                         app:icon="@drawable/ic_shuffle"
                         app:iconGravity="textStart" />
@@ -516,7 +516,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Suoni notifica"
+                            android:text="@string/section_notif_sounds"
                             android:textColor="@color/md_on_surface"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -525,7 +525,7 @@
                             android:id="@+id/tvNotifCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="0 attivi"
+                            android:text="@string/notif_count_zero"
                             android:textColor="@color/md_on_surface_variant"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -538,7 +538,7 @@
                         android:background="@drawable/bg_log_box"
                         android:gravity="center"
                         android:padding="20dp"
-                        android:text="Nessun suono notifica. Tocca + per aggiungerne uno."
+                        android:text="@string/empty_notif"
                         android:textColor="@color/md_on_surface_variant"
                         android:textSize="13sp" />
 
@@ -574,7 +574,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="-0.02"
-                    android:text="Impostazioni"
+                    android:text="@string/nav_settings"
                     android:textColor="@color/md_on_surface"
                     android:textSize="28sp"
                     android:textStyle="bold" />
@@ -599,7 +599,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Permessi minimi"
+                            android:text="@string/section_min_perms"
                             android:textColor="@color/md_on_surface"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -620,7 +620,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Stato telefono"
+                                    android:text="@string/perm_phone_title"
                                     android:textColor="@color/md_on_surface"
                                     android:textSize="14sp" />
 
@@ -640,7 +640,7 @@
                                 android:background="@drawable/bg_badge_warn"
                                 android:paddingHorizontal="10dp"
                                 android:paddingVertical="4dp"
-                                android:text="MANCA"
+                                android:text="@string/status_missing"
                                 android:textColor="@color/status_warn_fg"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
@@ -654,7 +654,7 @@
                                 android:insetBottom="0dp"
                                 android:minWidth="0dp"
                                 android:paddingHorizontal="12dp"
-                                android:text="Concedi"
+                                android:text="@string/action_grant"
                                 android:textSize="12sp" />
                         </LinearLayout>
 
@@ -679,7 +679,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Modifica impostazioni"
+                                    android:text="@string/perm_write_title"
                                     android:textColor="@color/md_on_surface"
                                     android:textSize="14sp" />
 
@@ -699,7 +699,7 @@
                                 android:background="@drawable/bg_badge_warn"
                                 android:paddingHorizontal="10dp"
                                 android:paddingVertical="4dp"
-                                android:text="MANCA"
+                                android:text="@string/status_missing"
                                 android:textColor="@color/status_warn_fg"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
@@ -713,7 +713,7 @@
                                 android:insetBottom="0dp"
                                 android:minWidth="0dp"
                                 android:paddingHorizontal="12dp"
-                                android:text="Apri"
+                                android:text="@string/action_open"
                                 android:textSize="12sp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -740,7 +740,7 @@
                             android:id="@+id/switchDailyRotation"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Cambio automatico giornaliero (~24h)"
+                            android:text="@string/switch_daily_rotation"
                             android:textColor="@color/md_on_surface"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -749,7 +749,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Si riattiva da solo dopo il riavvio del telefono."
+                            android:text="@string/desc_daily_rotation"
                             android:textColor="@color/md_on_surface_variant"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -775,7 +775,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Stabilità in background"
+                            android:text="@string/section_bg_stability"
                             android:textColor="@color/md_on_surface"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -785,7 +785,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:lineSpacingExtra="2dp"
-                            android:text="Se il telefono blocca il cambio automatico a schermo spento, imposta la batteria su &quot;Nessuna restrizione&quot; e consenti l&apos;avvio automatico nelle impostazioni di sistema."
+                            android:text="@string/desc_bg_stability"
                             android:textColor="@color/md_on_surface_variant"
                             android:textSize="12sp" />
 
@@ -804,7 +804,7 @@
                                 android:layout_weight="1"
                                 android:insetTop="0dp"
                                 android:insetBottom="0dp"
-                                android:text="Impostazioni app"
+                                android:text="@string/btn_app_settings"
                                 android:textSize="12sp"
                                 app:cornerRadius="12dp" />
 
@@ -817,7 +817,7 @@
                                 android:layout_weight="1"
                                 android:insetTop="0dp"
                                 android:insetBottom="0dp"
-                                android:text="Batteria"
+                                android:text="@string/btn_battery"
                                 android:textSize="12sp"
                                 app:cornerRadius="12dp" />
                         </LinearLayout>
@@ -828,9 +828,64 @@
                             android:layout_marginTop="10dp"
                             android:background="@drawable/bg_log_box"
                             android:padding="10dp"
-                            android:text="Nota Dual SIM: Android consente alle app di cambiare solo la suoneria principale di sistema."
+                            android:text="@string/note_dual_sim"
                             android:textColor="@color/md_on_surface_variant"
                             android:textSize="11sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Lingua / Language -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardLanguage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="@color/md_surface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/md_outline"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/section_language"
+                                android:textColor="@color/md_on_surface"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvCurrentLanguage"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/lang_system"
+                                android:textColor="@color/md_on_surface_variant"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@string/cd_expand"
+                            android:src="@drawable/ic_chevron_down"
+                            app:tint="@color/md_on_surface_variant" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -871,7 +926,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Diagnostica (avanzata)"
+                                    android:text="@string/diag_title"
                                     android:textColor="@color/md_on_surface"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -879,7 +934,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Mostra registro degli ultimi cambi"
+                                    android:text="@string/diag_subtitle"
                                     android:textColor="@color/md_on_surface_variant"
                                     android:textSize="11sp" />
                             </LinearLayout>
@@ -888,7 +943,7 @@
                                 android:id="@+id/ivDiagChevron"
                                 android:layout_width="22dp"
                                 android:layout_height="22dp"
-                                android:contentDescription="Espandi"
+                                android:contentDescription="@string/cd_expand"
                                 android:src="@drawable/ic_chevron_down"
                                 app:tint="@color/md_on_surface_variant" />
                         </LinearLayout>
@@ -910,7 +965,7 @@
                                 android:fontFamily="monospace"
                                 android:lineSpacingExtra="2dp"
                                 android:padding="12dp"
-                                android:text="Nessuna operazione registrata."
+                                android:text="@string/log_empty"
                                 android:textColor="@color/md_on_surface_variant"
                                 android:textSize="11sp" />
 
@@ -928,7 +983,7 @@
                                     android:layout_height="34dp"
                                     android:insetTop="0dp"
                                     android:insetBottom="0dp"
-                                    android:text="Copia"
+                                    android:text="@string/btn_copy"
                                     android:textSize="12sp" />
 
                                 <com.google.android.material.button.MaterialButton
@@ -938,7 +993,7 @@
                                     android:layout_height="34dp"
                                     android:insetTop="0dp"
                                     android:insetBottom="0dp"
-                                    android:text="Svuota"
+                                    android:text="@string/btn_clear"
                                     android:textSize="12sp" />
                             </LinearLayout>
                         </LinearLayout>
@@ -950,7 +1005,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:gravity="center"
-                    android:text="RandomRingtone v3.1 • 100% offline • Zero rete"
+                    android:text="@string/settings_footer"
                     android:textColor="@color/md_on_surface_variant"
                     android:textSize="11sp" />
 
@@ -964,7 +1019,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
             android:layout_margin="18dp"
-            android:contentDescription="Aggiungi audio"
+            android:contentDescription="@string/cd_add_audio"
             android:src="@drawable/ic_add"
             app:backgroundTint="@color/md_primary"
             app:elevation="4dp"

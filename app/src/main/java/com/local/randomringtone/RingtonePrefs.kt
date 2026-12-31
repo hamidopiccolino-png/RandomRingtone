@@ -26,6 +26,7 @@ object RingtonePrefs {
     private const val KEY_DAILY_SWITCH = "daily_switch"
     private const val KEY_LAST_CALL_STATE = "last_call_state"
     private const val KEY_LOG_HISTORY = "log_history_json"
+    private const val KEY_APP_LANGUAGE = "app_language_tag"
 
     private const val MAX_LOG_ENTRIES = 10
     private const val LEGACY_SLOT_COUNT = 3
@@ -199,6 +200,13 @@ object RingtonePrefs {
 
     fun clearLogCommit(context: Context) {
         prefs(context).edit().remove(KEY_LOG_HISTORY).commit()
+    }
+
+    fun getAppLanguageTag(context: Context): String =
+        prefs(context).getString(KEY_APP_LANGUAGE, "").orEmpty()
+
+    fun setAppLanguageTagCommit(context: Context, tag: String) {
+        prefs(context).edit().putString(KEY_APP_LANGUAGE, tag).commit()
     }
 
     private fun parseItems(raw: String?): List<RingtoneItem> {

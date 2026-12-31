@@ -14,3 +14,9 @@
 *.keystore
 keystore.properties
 test.txt
+_backup_*/
+*.bak_*
+local.properties
+build/
+app/build/
+.idea/

@@ -9,7 +9,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Taglia audio"
+        android:text="@string/sheet_trim"
         android:textColor="@color/md_on_surface"
         android:textSize="19sp"
         android:textStyle="bold" />
@@ -79,7 +79,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Inizio"
+            android:text="@string/trim_start"
             android:textColor="@color/md_on_surface_variant"
             android:textSize="12sp" />
 
@@ -113,7 +113,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Fine"
+            android:text="@string/trim_end"
             android:textColor="@color/md_on_surface_variant"
             android:textSize="12sp" />
 
@@ -149,7 +149,7 @@
         android:layout_width="match_parent"
         android:layout_height="42dp"
         android:layout_marginTop="14dp"
-        android:text="Anteprima selezione"
+        android:text="@string/trim_preview"
         app:cornerRadius="12dp"
         app:icon="@drawable/ic_play"
         app:iconGravity="textStart" />
@@ -159,7 +159,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Sostituisci aggiorna la traccia ed elimina il file vecchio automaticamente."
+        android:text="@string/trim_hint"
         android:textColor="@color/md_on_surface_variant"
         android:textSize="11sp" />
 
@@ -184,7 +184,7 @@
             android:layout_height="40dp"
             android:minWidth="0dp"
             android:paddingHorizontal="8dp"
-            android:text="Annulla"
+            android:text="@string/action_cancel"
             android:textSize="12sp" />
 
         <View
@@ -200,7 +200,7 @@
             android:layout_marginEnd="6dp"
             android:minWidth="0dp"
             android:paddingHorizontal="11dp"
-            android:text="Salva copia"
+            android:text="@string/trim_save_copy"
             android:textSize="12sp"
             app:cornerRadius="10dp" />
 
@@ -210,7 +210,7 @@
             android:layout_height="40dp"
             android:minWidth="0dp"
             android:paddingHorizontal="13dp"
-            android:text="Sostituisci"
+            android:text="@string/trim_replace"
             android:textSize="12sp"
             app:cornerRadius="10dp" />
     </LinearLayout>

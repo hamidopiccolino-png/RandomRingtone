@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="Suoneria"
+        android:text="@string/default_ringtone_name"
         android:textColor="@color/md_on_surface"
         android:textSize="18sp"
         android:textStyle="bold" />
@@ -50,7 +50,7 @@
         <ImageView
             android:layout_width="22dp"
             android:layout_height="22dp"
-            android:contentDescription="Imposta ora"
+            android:contentDescription="@string/sheet_set_now"
             android:src="@drawable/ic_check"
             app:tint="@color/md_primary" />
 
@@ -58,7 +58,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
-            android:text="Imposta ora"
+            android:text="@string/sheet_set_now"
             android:textColor="@color/md_on_surface"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -79,7 +79,7 @@
             android:id="@+id/ivSheetPlay"
             android:layout_width="22dp"
             android:layout_height="22dp"
-            android:contentDescription="Ascolta"
+            android:contentDescription="@string/sheet_play"
             android:src="@drawable/ic_play"
             app:tint="@color/md_on_surface" />
 
@@ -88,7 +88,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
-            android:text="Ascolta"
+            android:text="@string/sheet_play"
             android:textColor="@color/md_on_surface"
             android:textSize="15sp" />
     </LinearLayout>
@@ -107,7 +107,7 @@
         <ImageView
             android:layout_width="22dp"
             android:layout_height="22dp"
-            android:contentDescription="Taglia"
+            android:contentDescription="@string/cd_trim"
             android:src="@drawable/ic_cut"
             app:tint="@color/md_on_surface" />
 
@@ -115,7 +115,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
-            android:text="Taglia audio"
+            android:text="@string/sheet_trim"
             android:textColor="@color/md_on_surface"
             android:textSize="15sp" />
     </LinearLayout>
@@ -134,7 +134,7 @@
         <ImageView
             android:layout_width="22dp"
             android:layout_height="22dp"
-            android:contentDescription="Rinomina"
+            android:contentDescription="@string/sheet_rename"
             android:src="@drawable/ic_edit"
             app:tint="@color/md_on_surface" />
 
@@ -142,7 +142,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
-            android:text="Rinomina"
+            android:text="@string/sheet_rename"
             android:textColor="@color/md_on_surface"
             android:textSize="15sp" />
     </LinearLayout>
@@ -167,7 +167,7 @@
         <ImageView
             android:layout_width="22dp"
             android:layout_height="22dp"
-            android:contentDescription="Elimina"
+            android:contentDescription="@string/action_delete"
             android:src="@drawable/ic_delete"
             app:tint="@color/md_error" />
 
@@ -175,7 +175,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
-            android:text="Elimina"
+            android:text="@string/action_delete"
             android:textColor="@color/md_error"
             android:textSize="15sp" />
     </LinearLayout>
